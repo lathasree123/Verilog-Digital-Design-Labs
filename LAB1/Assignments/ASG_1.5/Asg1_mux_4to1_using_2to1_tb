@@ -1,0 +1,32 @@
+module Asg1_mux_4to1_using_2to1_tb;
+    reg [3:0] d;
+    reg [1:0] sel;
+    wire out;
+
+    // Instantiate the 4:1 Mux
+    Asg1_mux_4to1_using_2to1 uut (
+        .d(d),
+        .sel(sel),
+        .out(out)
+    );
+
+    initial begin
+        // Monitor changes
+        $monitor("Time=%0t | d=%b sel=%b | out=%b", $time, d, sel, out);
+
+        // Apply test vectors
+        d = 4'b1010; // d3=1, d2=0, d1=1, d0=0
+        sel = 2'b00; #10;
+        sel = 2'b01; #10;
+        sel = 2'b10; #10;
+        sel = 2'b11; #10;
+
+        d = 4'b0101; // d3=0, d2=1, d1=0, d0=1
+        sel = 2'b00; #10;
+        sel = 2'b01; #10;
+        sel = 2'b10; #10;
+        sel = 2'b11; #10;
+
+        $finish;
+    end
+endmodule
